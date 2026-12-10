@@ -6,6 +6,7 @@ import cors from 'cors';
 import { supabase, LISTINGS_TABLE } from './config/supabase.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import p2pListingsRouter from './routes/p2pListings.js';
+import aiRouter from './routes/ai.js';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
@@ -38,6 +39,9 @@ app.get('/api/health', async (req, res) => {
 
 // P2P listings: POST added in T-102, GET added in T-201.
 app.use('/api/p2p-listings', p2pListingsRouter);
+
+// "Ask UniLoop" AI search: added in T-302 (Sprint 2).
+app.use('/api/ai', aiRouter);
 
 app.use(notFound);
 app.use(errorHandler);
