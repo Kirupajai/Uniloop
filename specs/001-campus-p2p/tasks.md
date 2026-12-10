@@ -25,7 +25,7 @@
 
 ## Story US-02: Browse & Filter P2P Rental Listings (3 Points)
 
-- [ ] **T-201 | Backend GET /api/p2p-listings Filter Endpoint** (Owner: Developer 2 | Est: 1.0 day)
+- [x] **T-201 | Backend GET /api/p2p-listings Filter Endpoint** (Owner: Developer 2 | Est: 1.0 day)
   - Build `GET /api/p2p-listings` returning active listings newest first, with optional filters for `category`, `maxPrice`, and `neededFrom` / `neededTo`.
   - *Done when:* Endpoint returns accurate filtered JSON results and `[]` when no listings match.
 

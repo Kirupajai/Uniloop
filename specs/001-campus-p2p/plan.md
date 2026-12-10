@@ -84,6 +84,9 @@ uniloop/
 - Optional query parameters: `category`, `maxPrice`, `neededFrom`, `neededTo`.
 - Filters `status = 'active'` and returns rows ordered by `created_at DESC` (newest first).
 - Returns `200 OK` with an array of listings (or `[]` if none match).
+- Time-window rule: an item matches only if its Available Time Frame covers the **whole** needed window (`available_from <= neededFrom` and `available_to >= neededTo`).
+- Listings whose time frame has already ended are not shown. At most 100 listings are returned (newest first).
+- Invalid filter values (unknown category, non-numeric price, `neededTo <= neededFrom`) return `400 Bad Request` naming each problem.
 
 ### `GET /api/health` (setup check, T-101)
 - Returns whether the API is running and whether it can reach the `p2p_listings` table.

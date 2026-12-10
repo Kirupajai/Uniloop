@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { uploadPhoto } from '../middleware/upload.js';
-import { createListing } from '../controllers/p2pListingsController.js';
+import { createListing, listListings } from '../controllers/p2pListingsController.js';
 
 const router = Router();
 
@@ -19,6 +19,7 @@ const publishLimiter = rateLimit({
 // POST /api/p2p-listings — publish a new listing (T-102)
 router.post('/', publishLimiter, uploadPhoto, createListing);
 
-// GET /api/p2p-listings — browse & filter (added in T-201)
+// GET /api/p2p-listings — browse & filter (T-201)
+router.get('/', listListings);
 
 export default router;

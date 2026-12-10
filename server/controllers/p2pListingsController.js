@@ -2,12 +2,9 @@
 // this file decides WHAT happens.
 import { randomUUID } from 'node:crypto';
 import { supabase, LISTINGS_TABLE, PHOTO_BUCKET } from '../config/supabase.js';
-import { validateListing } from '../validation/listing.js';
+import { validateListing, validateListingFilters } from '../validation/listing.js';
 import { ALLOWED_PHOTO_TYPES } from '../middleware/upload.js';
-
-// Columns sent back to the browser (never anything internal).
-const PUBLIC_COLUMNS =
-  'id, item_name, category, photo_url, info_details, price_inr, available_from, available_to, contact_details, created_at';
+import { PUBLIC_COLUMNS, searchListings } from '../services/listingSearch.js';
 
 /**
  * POST /api/p2p-listings  (T-102, US-01)
@@ -50,4 +47,22 @@ export async function createListing(req, res) {
   }
 
   return res.status(201).json(listing);
+}
+
+/**
+ * GET /api/p2p-listings  (T-201, US-02)
+ * Returns active listings, newest first. Optional filters:
+ *   category   – one of the five categories
+ *   maxPrice   – price_inr must be this or lower
+ *   neededFrom / neededTo – the item must be available for the WHOLE window
+ * Listings whose time frame has already ended are not shown.
+ */
+export async function listListings(req, res) {
+  const { errors, filters } = validateListingFilters(req.query);
+  if (Object.keys(errors).length > 0) {
+    return res.status(400).json({ error: 'Please check your filters.', details: errors });
+  }
+
+  const listings = await searchListings(filters);
+  return res.json(listings);
 }

@@ -118,3 +118,53 @@ export function validateListing(body = {}, file, now = new Date()) {
 
   return { errors, value };
 }
+
+/**
+ * Checks the Browse filters sent in the address, e.g.
+ * /api/p2p-listings?category=Tripods&maxPrice=200&neededFrom=...&neededTo=...
+ * Every filter is optional. Empty values (or category "All") mean "no filter".
+ * @returns {{ errors: object, filters: object }}
+ */
+export function validateListingFilters(query = {}) {
+  const errors = {};
+  const filters = {};
+
+  const category = cleanText(query.category);
+  if (category && category !== 'All') {
+    if (CATEGORIES.includes(category)) {
+      filters.category = category;
+    } else {
+      errors.category = `Category must be one of: ${CATEGORIES.join(', ')}.`;
+    }
+  }
+
+  const maxPriceText = cleanText(query.maxPrice);
+  if (maxPriceText) {
+    const maxPrice = Number(maxPriceText);
+    if (!Number.isFinite(maxPrice) || maxPrice <= 0) {
+      errors.maxPrice = 'Maximum price must be a number greater than ₹0.';
+    } else {
+      filters.maxPrice = maxPrice;
+    }
+  }
+
+  const neededFromText = cleanText(query.neededFrom);
+  const neededToText = cleanText(query.neededTo);
+  const neededFrom = parseDate(neededFromText);
+  const neededTo = parseDate(neededToText);
+  if (neededFromText && !neededFrom) {
+    errors.neededFrom = 'Needed From is not a valid date and time.';
+  }
+  if (neededToText && !neededTo) {
+    errors.neededTo = 'Needed To is not a valid date and time.';
+  }
+  if (neededFrom && neededTo && neededTo <= neededFrom) {
+    errors.neededTo = 'Needed To must be later than Needed From.';
+  }
+  if (!errors.neededFrom && !errors.neededTo) {
+    if (neededFrom) filters.neededFrom = neededFrom.toISOString();
+    if (neededTo) filters.neededTo = neededTo.toISOString();
+  }
+
+  return { errors, filters };
+}
