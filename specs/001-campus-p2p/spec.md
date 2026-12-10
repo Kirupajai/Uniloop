@@ -19,7 +19,7 @@ Launch the core internal campus P2P rental marketplace so campus members (300 st
 
 ### OUT of Scope (Strictly Excluded from Sprint 1)
 
-- User authentication / login / signup (deferred; Sprint 1 focuses on core listing and discovery flows).
+- User authentication / login / signup (deferred; Sprint 1 focuses on core listing and discovery flows). **Delivered in Sprint 2 as US-12 — see `specs/004-login/spec.md`.**
 - Online payment gateway or escrow (payments are settled directly using lender contact details).
 - In-app real-time chat or messaging.
 - College facility booking (US-03, US-04), hostel washing machine/drying rack booking (US-05), External Non-College Day portal (US-06, US-07), and AI Assistant (US-09) — all scheduled for Sprint 2.
@@ -51,7 +51,7 @@ Launch the core internal campus P2P rental marketplace so campus members (300 st
 - **Then** I see all active listings sorted newest first, each displaying Photo, Item Name, Price, Information Details, Available Time Frame, and Lender Contact Details.
 
 **Happy Path — Filter Listings**
-- **Given** multiple items exist across categories (Laptops, Tripods, Tablets, Vehicles, Other),
+- **Given** multiple items exist across categories (Laptops, Tripods, Tablets, Vehicles, Calculators, Cameras, Books & Gear, Other),
 - **When** I filter by category (e.g., "Tripods"), set a max price, and enter a required date/time window,
 - **Then** only matching items available during that time window are displayed.
 

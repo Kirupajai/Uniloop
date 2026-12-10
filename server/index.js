@@ -7,6 +7,7 @@ import { supabase, LISTINGS_TABLE } from './config/supabase.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import p2pListingsRouter from './routes/p2pListings.js';
 import aiRouter from './routes/ai.js';
+import authRouter from './routes/auth.js';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
@@ -36,6 +37,9 @@ app.get('/api/health', async (req, res) => {
   }
   return res.json({ status: 'ok', database: 'connected' });
 });
+
+// Accounts: sign-up / sign-in (US-12, Sprint 2).
+app.use('/api/auth', authRouter);
 
 // P2P listings: POST added in T-102, GET added in T-201.
 app.use('/api/p2p-listings', p2pListingsRouter);

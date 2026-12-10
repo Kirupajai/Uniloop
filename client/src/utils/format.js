@@ -1,6 +1,6 @@
 // Small helpers for showing prices and dates the same way everywhere.
 
-export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Other'];
+export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Calculators', 'Cameras', 'Books & Gear', 'Other'];
 
 export function formatPrice(value) {
   return `₹${Number(value).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;

@@ -69,7 +69,7 @@ uniloop/
 |---|---|---|
 | `id` | uuid | Primary Key, default `gen_random_uuid()` |
 | `item_name` | text | NOT NULL (Mandatory Field 1) |
-| `category` | text | NOT NULL (Laptops, Tripods, Tablets, Vehicles, Other) |
+| `category` | text | NOT NULL (Laptops, Tripods, Tablets, Vehicles, Calculators, Cameras, Books & Gear, Other) |
 | `photo_url` | text | NOT NULL (Mandatory Field 2 — Supabase Storage URL) |
 | `info_details` | text | NOT NULL (Mandatory Field 3 — specs/condition) |
 | `price_inr` | numeric | NOT NULL CHECK (`price_inr > 0`) (Mandatory Field 4) |
@@ -100,5 +100,5 @@ uniloop/
 
 ## 5. Key Technical Decisions & Deployment
 
-- **No Auth in Sprint 1:** Keeps Sprint 1 focused on the 8-point commitment (US-01 & US-02).
+- **No Auth in Sprint 1:** Keeps Sprint 1 focused on the 8-point commitment (US-01 & US-02). Login added in Sprint 2 (US-12, `specs/004-login/`).
 - **Deployment:** Frontend deployed to Vercel (or Netlify) and Node.js backend deployed to Render (or Vercel serverless), connected to Supabase via environment variables so the live link opens cleanly on any mobile phone.

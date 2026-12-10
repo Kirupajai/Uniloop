@@ -1,7 +1,7 @@
 // Server-side rules for a new P2P listing (constitution §3, spec.md US-01).
 // Never trust the browser: every field is checked again here.
 
-export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Other'];
+export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Calculators', 'Cameras', 'Books & Gear', 'Other'];
 
 const MAX_LENGTH = {
   item_name: 100,

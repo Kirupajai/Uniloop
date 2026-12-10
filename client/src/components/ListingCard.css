@@ -149,3 +149,26 @@
     animation: none;
   }
 }
+
+/* US-12: "My listings" extras */
+.listing-card__media {
+  position: relative;
+}
+
+.listing-card__badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.listing-card__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}

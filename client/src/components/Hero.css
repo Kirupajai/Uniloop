@@ -99,3 +99,14 @@
     display: block;
   }
 }
+
+/* Campus photo variant (matches the Figma hero) */
+.hero__art--photo {
+  background: var(--color-navy);
+}
+
+.hero__art--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

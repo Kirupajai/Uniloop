@@ -14,7 +14,7 @@ create table if not exists public.p2p_listings (
 
   -- Category used by the Browse filter
   category        text        not null
-                  check (category in ('Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Other')),
+                  check (category in ('Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Calculators', 'Cameras', 'Books & Gear', 'Other')),
 
   -- Mandatory Field 2: Photo (public URL in the item-photos bucket)
   photo_url       text        not null check (length(trim(photo_url)) > 0),
@@ -34,6 +34,9 @@ create table if not exists public.p2p_listings (
   contact_details text        not null check (length(trim(contact_details)) > 0),
 
   status          text        not null default 'active',
+
+  -- Account that published the listing (US-12, Sprint 2)
+  owner_id        uuid        references auth.users (id) on delete cascade,
   created_at      timestamptz not null default now()
 );
 
@@ -42,6 +45,8 @@ create index if not exists p2p_listings_status_created_idx
   on public.p2p_listings (status, created_at desc);
 create index if not exists p2p_listings_category_idx
   on public.p2p_listings (category);
+create index if not exists p2p_listings_owner_idx
+  on public.p2p_listings (owner_id);
 
 -- 3. Security: Row Level Security ON, no public policies ------------------
 -- Nobody can read or write this table directly from a browser.

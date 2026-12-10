@@ -61,4 +61,4 @@ The AI never sees listings or lender contact details, and it never writes the re
 **Fallback — AI switched off or failing**
 - **Given** `AI_ENABLED=false` (or the AI service fails),
 - **When** I type "tripod" and press Ask,
-- **Then** I still get keyword-matched results, with a note "Showing standard search results".
+- **Then** I still get keyword-matched results, with the note "AI Assistant is temporarily unavailable — showing standard catalog results." (wording from Deliverable 6).

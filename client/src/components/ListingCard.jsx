@@ -9,7 +9,7 @@ const LONG_DETAILS = 140;
  * One rental item, styled like the Figma resource cards, showing all 6 mandatory
  * fields: Photo, Item Name, Information Details, Price, Available Time Frame, Contact.
  */
-export default function ListingCard({ listing }) {
+export default function ListingCard({ listing, badge, children }) {
   const [showAll, setShowAll] = useState(false);
   const isLong = listing.info_details.length > LONG_DETAILS;
 
@@ -17,6 +17,7 @@ export default function ListingCard({ listing }) {
     <article className="listing-card">
       <div className="listing-card__media">
         <img src={listing.photo_url} alt={listing.item_name} loading="lazy" />
+        {badge && <span className="listing-card__badge">{badge}</span>}
       </div>
 
       <div className="listing-card__body">
@@ -54,6 +55,7 @@ export default function ListingCard({ listing }) {
             <dd>{listing.contact_details}</dd>
           </div>
         </dl>
+        {children && <div className="listing-card__actions">{children}</div>}
       </div>
     </article>
   );

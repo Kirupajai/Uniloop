@@ -19,7 +19,7 @@ This repository contains **UniLoop** (*Share • Access • Repeat*), the Campus
 ## 3. How to Work (Mandatory Agent Workflow)
 
 - **Announce the Task:** Always state which exact Task ID from `tasks.md` (e.g., T-101) you are implementing.
-- **Single-Task Focus:** Build only that task. Do not add extra features, login walls, payment gateways, or out-of-scope UI screens.
+- **Single-Task Focus:** Build only that task. Do not add extra features, payment gateways, or UI screens that are not in an approved spec (login was approved for Sprint 2 in `specs/004-login/spec.md`).
 - **Ask, Do Not Guess:** If any requirement, field name, or Figma layout detail is unclear, stop and ask the developer before writing code.
 - **Verify Before Closing:** When finished with a task:
   - Run the code locally and verify it against the relevant Gherkin criterion in `spec.md`.

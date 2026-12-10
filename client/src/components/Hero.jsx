@@ -1,7 +1,11 @@
 import './Hero.css';
 
-// Navy banner from the Figma "Explore" frame. The right-hand photo in Figma is
-// replaced by a brand-coloured "loop" pattern (no stock photos in the app).
+// Navy banner from the Figma "Explore" frame. Figma shows a campus photo on the right:
+// drop the team's own photo into src/assets/ as hero-campus.jpg (or .jpeg/.png/.webp)
+// and it is used automatically. Until then a brand-coloured "loop" pattern is shown.
+const photos = import.meta.glob('../assets/hero-campus.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const campusPhoto = Object.values(photos)[0];
+
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -15,11 +19,17 @@ export default function Hero() {
         </h1>
         <p className="hero__subtitle">Rent laptops, tripods, tablets and more from people on campus.</p>
       </div>
-      <div className="hero__art" aria-hidden="true">
-        <span className="hero__ring hero__ring--one" />
-        <span className="hero__ring hero__ring--two" />
-        <span className="hero__ring hero__ring--three" />
-      </div>
+      {campusPhoto ? (
+        <div className="hero__art hero__art--photo" aria-hidden="true">
+          <img src={campusPhoto} alt="" />
+        </div>
+      ) : (
+        <div className="hero__art" aria-hidden="true">
+          <span className="hero__ring hero__ring--one" />
+          <span className="hero__ring hero__ring--two" />
+          <span className="hero__ring hero__ring--three" />
+        </div>
+      )}
     </section>
   );
 }

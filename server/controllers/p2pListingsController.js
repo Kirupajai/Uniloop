@@ -10,7 +10,7 @@ import { PUBLIC_COLUMNS, searchListings } from '../services/listingSearch.js';
  * POST /api/p2p-listings  (T-102, US-01)
  * 1. Check all fields  → 400 with every problem named
  * 2. Upload the photo to Supabase Storage
- * 3. Save the listing  → 201 with the saved listing
+ * 3. Save the listing, linked to the signed-in account (US-12) → 201
  */
 export async function createListing(req, res) {
   // 1. Validate first, so no photo is uploaded for an invalid listing.
@@ -36,7 +36,7 @@ export async function createListing(req, res) {
   // 3. Save the listing. status and created_at are set by the database.
   const { data: listing, error: insertError } = await supabase
     .from(LISTINGS_TABLE)
-    .insert({ ...value, photo_url: publicUrl.publicUrl })
+    .insert({ ...value, photo_url: publicUrl.publicUrl, owner_id: req.user.id })
     .select(PUBLIC_COLUMNS)
     .single();
 
@@ -65,4 +65,53 @@ export async function listListings(req, res) {
 
   const listings = await searchListings(filters);
   return res.json(listings);
+}
+
+/**
+ * GET /api/p2p-listings/mine  (US-12)
+ * All listings published by the signed-in account, newest first, including ended ones.
+ */
+export async function myListings(req, res) {
+  const { data, error } = await supabase
+    .from(LISTINGS_TABLE)
+    .select(PUBLIC_COLUMNS)
+    .eq('owner_id', req.user.id)
+    .order('created_at', { ascending: false });
+  if (error) throw new Error(`Loading my listings failed: ${error.message}`);
+  return res.json(data);
+}
+
+/**
+ * DELETE /api/p2p-listings/:id  (US-12)
+ * Removes a listing and its photo, only if it belongs to the signed-in account.
+ */
+export async function removeListing(req, res) {
+  const { id } = req.params;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return res.status(404).json({ error: 'Listing not found.' });
+  }
+
+  const { data: listing, error } = await supabase
+    .from(LISTINGS_TABLE)
+    .select('id, owner_id, photo_url')
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw new Error(`Loading listing failed: ${error.message}`);
+
+  // Same answer for a missing listing and someone else's listing, so nothing leaks.
+  if (!listing || listing.owner_id !== req.user.id) {
+    return res.status(404).json({ error: 'Listing not found.' });
+  }
+
+  const { error: deleteError } = await supabase
+    .from(LISTINGS_TABLE)
+    .delete()
+    .eq('id', id)
+    .eq('owner_id', req.user.id);
+  if (deleteError) throw new Error(`Removing listing failed: ${deleteError.message}`);
+
+  const photoPath = listing.photo_url.split(`/${PHOTO_BUCKET}/`)[1];
+  if (photoPath) await supabase.storage.from(PHOTO_BUCKET).remove([photoPath]);
+
+  return res.status(204).end();
 }

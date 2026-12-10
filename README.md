@@ -3,13 +3,16 @@
 UniLoop is a campus resource and asset sharing platform where campus members rent personal items to each other.
 
 **Sprint 1**
-- **List an item for rent** (US-01): publish a personal item such as a laptop, tripod, tablet or two-wheeler with all 6 mandatory details: Item Name, Photo, Information Details, Rental Price, Available Time Frame and Lender Contact Details.
+- **List an item for rent** (US-01): publish a personal item such as a laptop, tripod, tablet, two-wheeler, calculator, camera or books with all 6 mandatory details: Item Name, Photo, Information Details, Rental Price, Available Time Frame and Lender Contact Details.
 - **Browse and filter items** (US-02): see active listings newest first and filter by category, maximum price and the date/time window you need.
 
 **Sprint 2**
+- **AI Price Suggester** (US-11): on the List form, "Suggest a price" asks Gemini for a fair daily price. The server keeps it within ₹50–₹2,000 per day, labels it "AI Suggestion — You decide the final price", and the lender chooses the final price. Only the item name, category and details are sent.
 - **Ask UniLoop AI search** (US-09): type what you need in plain words (e.g. *"tripod this Saturday under ₹200"*). Google Gemini turns it into filters; results always come from the real database. Guardrails: personal data is removed before anything is sent to the AI, off-topic requests are refused, AI output is re-checked, and `AI_ENABLED=false` (or any AI failure) falls back to keyword search.
 
-Payments are settled directly with the lender using their contact details. Login, payments, chat, and college facility / hostel / external bookings are out of scope (see the specs below).
+- **Campus login & My listings** (US-12): create an account and sign in to publish items, use the price suggester, and see or remove your own listings. Browsing and AI search stay open to everyone.
+
+Payments are settled directly with the lender using their contact details. Payments, chat, and college facility / hostel / external bookings are out of scope (see the specs below).
 
 ## Project documents (Spec & MD files)
 
@@ -24,6 +27,13 @@ Payments are settled directly with the lender using their contact details. Login
 | [`specs/002-ai-assistant/plan.md`](specs/002-ai-assistant/plan.md) | AI architecture, API and settings |
 | [`specs/002-ai-assistant/tasks.md`](specs/002-ai-assistant/tasks.md) | Sprint 2 tasks T-301 to T-305 |
 | [`specs/002-ai-assistant/ai-test-log.md`](specs/002-ai-assistant/ai-test-log.md) | Real AI test results and AI-answer bug report |
+| [`specs/003-ai-price-suggester/spec.md`](specs/003-ai-price-suggester/spec.md) | Sprint 2 AI Price Suggester (US-11): ₹50–₹2,000 clamp, Gherkin criteria |
+| [`specs/003-ai-price-suggester/tasks.md`](specs/003-ai-price-suggester/tasks.md) | US-11 tasks T-311 to T-313 |
+| [`specs/004-login/spec.md`](specs/004-login/spec.md) | Sprint 2 Campus Login & My listings (US-12): rules, security, Gherkin criteria |
+| [`specs/004-login/tasks.md`](specs/004-login/tasks.md) | US-12 tasks T-401 to T-405 |
+| [`docs/team-roles.md`](docs/team-roles.md) | Team roles and who owns each task, deliverable, metric and pitch part |
+| [`docs/ship-evidence.md`](docs/ship-evidence.md) | Release checklist, rollback plan, 6-point usability & accessibility check |
+| [`supabase/migrations/`](supabase/migrations/) | Database changes made after the first schema |
 
 ## Tech stack
 
@@ -68,5 +78,6 @@ Open <http://localhost:5173>.
 - Secret keys (Supabase, Gemini) live only in `server/.env`, which is ignored by Git. Only `.env.example` files with placeholders are committed.
 - Lender contact details and listings are never sent to the AI service.
 - The browser never talks to Supabase directly. All reads and writes go through the Express API.
+- Passwords are handled only by Supabase Auth (stored hashed). The API checks the sign-in token on every protected request, limits sign-in attempts, and lets people remove only their own listings. Account names and emails are never sent to the AI service.
 - Row Level Security is enabled on `p2p_listings` with no public access.
 - Sample data must use clearly fake names and contact details.
