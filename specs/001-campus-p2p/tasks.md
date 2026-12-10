@@ -11,7 +11,7 @@
   - Create the `p2p_listings` table and `item-photos` bucket in Supabase PostgreSQL.
   - *Done when:* Repo runs locally, `.env` is gitignored with zero committed keys, and the Supabase table matches `plan.md`.
 
-- [ ] **T-102 | Backend POST /api/p2p-listings Endpoint** (Owner: Developer 2 | Est: 1.5 days)
+- [x] **T-102 | Backend POST /api/p2p-listings Endpoint** (Owner: Developer 2 | Est: 1.5 days)
   - Build `POST /api/p2p-listings` in Node.js/Express with server-side validation for all 6 mandatory fields, `price_inr > 0`, and `available_to > available_from`.
   - *Done when:* Valid requests return 201 and persist to Supabase; missing fields or invalid time frames return 400 with clear error messages.
 

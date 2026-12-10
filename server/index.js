@@ -5,6 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import { supabase, LISTINGS_TABLE } from './config/supabase.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import p2pListingsRouter from './routes/p2pListings.js';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
@@ -16,6 +17,9 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .filter(Boolean);
 
 app.disable('x-powered-by');
+// When hosted (e.g. Render), requests pass through one proxy; this lets the
+// spam limiter see each visitor's real address instead of the proxy's.
+app.set('trust proxy', 1);
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '100kb' }));
 
@@ -32,7 +36,8 @@ app.get('/api/health', async (req, res) => {
   return res.json({ status: 'ok', database: 'connected' });
 });
 
-// Listing routes are added in T-102 (POST) and T-201 (GET).
+// P2P listings: POST added in T-102, GET added in T-201.
+app.use('/api/p2p-listings', p2pListingsRouter);
 
 app.use(notFound);
 app.use(errorHandler);
