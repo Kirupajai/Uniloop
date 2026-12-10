@@ -1,18 +1,17 @@
 # UniLoop — Share • Access • Repeat
 
-UniLoop is a campus resource and asset sharing platform where campus members rent personal items to each other.
+UniLoop is a campus resource and asset sharing platform for XIME Chennai. Campus members book college facilities for free, book their own hostel's laundry machines, and rent personal items to each other.
 
-**Sprint 1**
-- **List an item for rent** (US-01): publish a personal item such as a laptop, tripod, tablet, two-wheeler, calculator, camera or books with all 6 mandatory details: Item Name, Photo, Information Details, Rental Price, Available Time Frame and Lender Contact Details.
-- **Browse and filter items** (US-02): see active listings newest first and filter by category, maximum price and the date/time window you need.
+**Live:** https://uniloop-eight.vercel.app · **Release:** `v2.0-final`
 
-**Sprint 2**
-- **Ask UniLoop AI search** (US-09): type what you need in plain words (e.g. *"tripod this Saturday under ₹200"*). Google Gemini turns it into filters; results always come from the real database. Guardrails: personal data is removed before anything is sent to the AI, off-topic requests are refused, AI output is re-checked, and `AI_ENABLED=false` (or any AI failure) falls back to keyword search.
+**What it does**
+- **Sign up and sign in** (US-12): a public home screen, then an account with your role and hostel. Everything else needs sign-in.
+- **Book campus facilities, free** (US-03, US-04): classrooms, computer labs, seminar halls, auditorium, courts, dining hall and campus media (speakers, mics, spot lights, serial lights, projector). Pick an hourly slot; classrooms, seminar halls and the dining hall also ask how many VIP and common chairs you need. Double-bookings are blocked by the database. Reception, Medical Room and Junk Storage are never shown.
+- **Hostel laundry slots, free** (US-05): 1-hour slots on washing machines and drying racks, shown only to residents of the same hostel.
+- **List and rent items from people on campus** (US-01, US-02): Vehicles, Electronics, Utensils & Cookware, Stationery, Gym & Workout, Health Aids (ice packs, heat pads) and Other. Filter by category, price and time, then book the item for a time inside the lender's window. The lender sees who booked under My account.
+- **Ask UniLoop AI search** (US-09): type what you need in plain words (e.g. *"scooter Saturday under ₹300"*). Google Gemini only turns the words into filters; results always come from the real database. Guardrails: phone numbers and emails are removed before anything is sent, off-topic requests are refused, AI output is re-checked, and `AI_ENABLED=false` (or any AI failure) falls back to normal search.
 
-- **Campus login & My account** (US-12): a public home screen, then create an account (with your hostel) and sign in. Everything else, including browsing, needs sign-in.
-- **Campus facilities, free ₹0 booking** (US-04, US-05, Spec 005): the college catalogue from the domain model (classrooms, computer labs, library, auditorium, seminar halls, board rooms, lawns, cabins, dining hall, courts, TVs and notice boards) plus hostel washing machines and drying racks. Double-bookings are blocked by the database. Laundry is shown only to residents of the same hostel. Reception, Medical Room and Junk Storage are never shown.
-
-Payments are settled directly with the lender using their contact details. Payments, chat, and college facility / hostel / external bookings are out of scope (see the specs below).
+Rental payments are settled directly with the lender. Online payments, chat and external (non-college-day) venue bookings are out of scope (US-06/US-07 were deferred; see Deliverable 3).
 
 ## Project documents (Spec & MD files)
 
@@ -49,7 +48,7 @@ You need **Node.js 20 or newer** and a free **Supabase** project.
 
 1. Open your Supabase project → **SQL Editor** → **New query**.
 2. Paste the contents of [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
-   This creates the `p2p_listings` table and the `item-photos` photo bucket.
+   This creates the `p2p_listings` table and the `item-photos` photo bucket. Then run each file in [`supabase/migrations/`](supabase/migrations/) in date order.
 
 ### 2. Start the backend (API)
 
@@ -81,5 +80,5 @@ Open <http://localhost:5173>.
 - Lender contact details and listings are never sent to the AI service.
 - The browser never talks to Supabase directly. All reads and writes go through the Express API.
 - Passwords are handled only by Supabase Auth (stored hashed). The API checks the sign-in token on every protected request, limits sign-in attempts, and lets people remove only their own listings. Account names and emails are never sent to the AI service.
-- Row Level Security is enabled on `p2p_listings` with no public access.
+- Row Level Security is enabled on every table with no public access.
 - Sample data must use clearly fake names and contact details.

@@ -23,7 +23,7 @@ const TRACKS = [
   {
     tag: 'Paid · Peer to peer',
     title: 'Rent from people on campus',
-    text: 'Borrow what you need from students, faculty and staff, or earn by listing what you don’t use.',
+    text: 'Borrow what you need from students, faculty and staff, or earn by listing what you don’t use. Ask our AI search in plain words, like “scooter Saturday under ₹300”.',
     examples: ['Vehicles', 'Electronics', 'Cookware', 'Stationery', 'Gym gear', 'Ice packs & heat pads'],
     art: '/facilities/peer.svg',
   },

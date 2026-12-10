@@ -10,6 +10,7 @@ import RentalPage from './pages/RentalPage.jsx';
 import CreateListingPage from './pages/CreateListingPage.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import MyListingsPage from './pages/MyListingsPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 const signedIn = (page) => <RequireAuth>{page}</RequireAuth>;
 
@@ -28,7 +29,7 @@ export default function App() {
         <Route path="/rentals/:id" element={signedIn(<RentalPage />)} />
         <Route path="/list" element={signedIn(<CreateListingPage />)} />
         <Route path="/account" element={signedIn(<MyListingsPage />)} />
-        <Route path="*" element={<LandingPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
       <MobileNav />
