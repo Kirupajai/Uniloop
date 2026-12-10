@@ -6,7 +6,11 @@ import './Hero.css';
 const photos = import.meta.glob('../assets/hero-campus.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
 const campusPhoto = Object.values(photos)[0];
 
-export default function Hero() {
+export default function Hero({
+  title = 'Find what you need on campus.',
+  subtitle = 'Book college facilities for free, or rent laptops, tripods, tablets and more from people on campus.',
+  children,
+}) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__content">
@@ -15,9 +19,10 @@ export default function Hero() {
           Share • Access • Repeat.
         </p>
         <h1 id="hero-title" className="hero__title">
-          Find what you need on campus.
+          {title}
         </h1>
-        <p className="hero__subtitle">Rent laptops, tripods, tablets and more from people on campus.</p>
+        <p className="hero__subtitle">{subtitle}</p>
+        {children}
       </div>
       {campusPhoto ? (
         <div className="hero__art hero__art--photo" aria-hidden="true">

@@ -2,11 +2,18 @@
 // The token is checked with Supabase Auth on every request.
 import { supabase } from '../config/supabase.js';
 
+// Spec 005: set at sign-up only (cannot be changed in the app), decides which laundry a person sees.
+export const HOSTELS = ['Boys Hostel', 'Girls Hostel', 'Guest House'];
+// D1 §2: the four internal member groups. Self-declared, so it never grants admin rights.
+export const MEMBER_ROLES = ['Student', 'Regular Faculty', 'Visiting Faculty', 'Supporting / Admin Staff'];
+
 export function toPublicUser(user) {
   return {
     id: user.id,
     email: user.email,
     name: user.user_metadata?.full_name || user.email,
+    role: MEMBER_ROLES.includes(user.user_metadata?.role) ? user.user_metadata.role : null,
+    hostel: HOSTELS.includes(user.user_metadata?.hostel) ? user.user_metadata.hostel : null,
   };
 }
 

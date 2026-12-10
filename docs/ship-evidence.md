@@ -12,7 +12,7 @@
 | 1 | All Sprint stories meet their Gherkin criteria on phone and desktop | T-104, T-203, T-304, T-313 QA runs | *[QA to complete]* |
 | 2 | No API keys, passwords or real student data in GitHub | `.env` is gitignored; full git history scanned for key patterns | ✅ Checked 10 Dec 2026 |
 | 3 | Keys stored only in Render / Vercel environment settings | Render: Supabase + Gemini keys; Vercel: backend address only (not secret) | ✅ |
-| 4 | Database changes applied before the code that needs them | Both files in `supabase/migrations/` (new categories; listing owner for login) run in Supabase first | *[Dev 2 to tick after running]* |
+| 4 | Database changes applied before the code that needs them | All 3 files in `supabase/migrations/` (new categories; listing owner for login; campus facilities) run in Supabase first | *[Dev 2 to tick after running]* |
 | 5 | Live health check passes | `https://uniloop-75hx.onrender.com/api/health` → `{"status":"ok","database":"connected"}` | ✅ 10 Dec 2026 |
 | 6 | AI switched on with guardrails | Live AI search and off-topic refusal tested on Render | ✅ 10 Dec 2026 |
 | 7 | Live link opens on a real phone | Open on 2+ team phones (Android & iPhone) | *[QA to complete]* |
@@ -24,7 +24,7 @@
 - **Continuous delivery from `main`:** every push to `main` on GitHub automatically redeploys the website (Vercel) and the backend (Render). Small, frequent releases, not one big end-of-sprint release.
 - **Order of release:** database change first (only ever *adds* options, so the old code keeps working) → backend → website.
 - **Feature switch:** the AI can be turned off instantly with `AI_ENABLED=false` in Render, without a code change. The site then uses normal search and manual pricing.
-- **Release markers:** Git tags `v1.0-sprint1` (Sprint 1: US-01, US-02) and `v2.0-final` (Sprint 2: US-09, US-11, US-12).
+- **Release markers:** Git tags `v1.0-sprint1` (Sprint 1: US-01, US-02) and `v2.0-final` (Sprint 2: US-09 AI search, US-12 login, US-04/US-05 facility & hostel booking).
 
 ## 3. Rollback Plan — Owner: Kirupajai (Developer 2)
 
@@ -52,7 +52,7 @@ Measured with automated browser checks on 10 Dec 2026 at phone width (375 px), B
 
 ## 5. Outside-User Tests (~5 users) — *[QA to complete with real people]*
 
-Ask each person (not on the team) to: (1) open the link on their phone, (2) find an item with a filter, (3) ask the AI a question, (4) list an item and use "Suggest a price". Record what they actually said.
+Ask each person (not on the team) to: (1) open the link on their phone, (2) find an item with a filter, (3) ask the AI a question, (4) book a free facility slot (e.g. Computer Lab 2), and (5) list an item. Record what they actually said.
 
 | # | User type (e.g. student, faculty, staff) | Tasks completed (of 4) | Time taken | What confused them (their words) | Would they use it? |
 |---|---|---|---|---|---|

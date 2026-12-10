@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { getMyListings, removeListing } from '../services/api.js';
 import ListingCard from '../components/ListingCard.jsx';
+import MyBookings from '../components/MyBookings.jsx';
 import './MyListingsPage.css';
 
 /** US-12: the signed-in member's own listings, with Remove. */
@@ -55,15 +56,21 @@ export default function MyListingsPage() {
       <header className="my-listings__header">
         <div>
           <p className="my-listings__eyebrow">Account</p>
-          <h1>My listings</h1>
+          <h1>My account</h1>
           <p className="my-listings__who">
-            Signed in as <strong>{user.name}</strong> ({user.email})
+            Signed in as <strong>{user.name}</strong> ({user.email}) · {user.role || 'Campus member'} · {user.hostel || 'Not in a hostel'}
           </p>
         </div>
+      </header>
+
+      <MyBookings />
+
+      <div className="account__section-head">
+        <h2>My listings</h2>
         <Link to="/list" className="btn btn-primary btn-sm">
           List an item
         </Link>
-      </header>
+      </div>
 
       <div aria-live="polite">
         {notice && <div className="alert alert-success">{notice}</div>}

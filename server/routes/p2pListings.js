@@ -19,8 +19,8 @@ const publishLimiter = rateLimit({
 // POST /api/p2p-listings — publish a new listing (T-102); sign-in required (US-12)
 router.post('/', requireAuth, publishLimiter, uploadPhoto, createListing);
 
-// GET /api/p2p-listings — browse & filter (T-201)
-router.get('/', listListings);
+// GET /api/p2p-listings — browse & filter (T-201); sign-in required (Spec 005: nothing is shown before sign-in)
+router.get('/', requireAuth, listListings);
 
 // GET /api/p2p-listings/mine — my listings (US-12)
 router.get('/mine', requireAuth, myListings);

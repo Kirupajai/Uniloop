@@ -1,7 +1,7 @@
 // Web address for the "Ask UniLoop" AI search (T-302).
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { aiSearch, suggestPrice } from '../controllers/aiController.js';
+import { aiSearch } from '../controllers/aiController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 
 const router = Router();
@@ -16,9 +16,7 @@ const aiLimiter = rateLimit({
 });
 
 // POST /api/ai/search
-router.post('/search', aiLimiter, aiSearch);
+router.post('/search', requireAuth, aiLimiter, aiSearch);
 
-// POST /api/ai/suggest-price  (US-11) — sign-in required; shares the 10-per-minute limit
-router.post('/suggest-price', requireAuth, aiLimiter, suggestPrice);
 
 export default router;

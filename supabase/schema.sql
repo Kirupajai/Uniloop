@@ -60,3 +60,6 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('item-photos', 'item-photos', true, 5242880,
         array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
+
+-- Campus facilities & hostel laundry (Spec 005): see supabase/migrations/2026-12-10_campus_facilities.sql
+-- (tables campus_assets + campus_bookings, no-overlap rule, and the college catalogue).

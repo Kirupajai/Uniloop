@@ -26,11 +26,17 @@ export function validateSignUp(body = {}) {
     }
   }
 
+  const role = typeof body.role === 'string' ? body.role : '';
+  if (!['Student', 'Regular Faculty', 'Visiting Faculty', 'Supporting / Admin Staff'].includes(role)) errors.role = 'Please choose who you are on campus.';
+
+  const hostel = typeof body.hostel === 'string' ? body.hostel : '';
+  if (!['Boys Hostel', 'Girls Hostel', 'Guest House', 'None'].includes(hostel)) errors.hostel = 'Please choose where you stay.';
+
   if (!password) errors.password = 'Password is required.';
   else if (password.length < 8) errors.password = 'Password must be at least 8 characters.';
   else if (password.length > 72) errors.password = 'Password must be 72 characters or fewer.';
 
-  return { errors, value: { name, email, password } };
+  return { errors, value: { name, email, password, role, hostel: hostel === 'None' ? null : hostel } };
 }
 
 export function validateSignIn(body = {}) {

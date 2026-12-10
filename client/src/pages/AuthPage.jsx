@@ -3,7 +3,9 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import './AuthPage.css';
 
-const LABELS = { name: 'Full name', email: 'Email', password: 'Password' };
+import { HOSTEL_OPTIONS, MEMBER_ROLES } from '../utils/format.js';
+
+const LABELS = { name: 'Full name', email: 'Email', role: 'I am a', hostel: 'Where do you stay?', password: 'Password' };
 
 /** US-12: "Sign in" and "Create account" share this page (mode decides which). */
 export default function AuthPage({ mode }) {
@@ -11,9 +13,9 @@ export default function AuthPage({ mode }) {
   const { user, signIn, signUp } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from || '/';
+  const from = location.state?.from || '/explore';
 
-  const [values, setValues] = useState({ name: '', email: '', password: '' });
+  const [values, setValues] = useState({ name: '', email: '', role: '', hostel: '', password: '' });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ export default function AuthPage({ mode }) {
 
   if (user && !busy) return <Navigate to={from} replace />;
 
-  const fields = isSignUp ? ['name', 'email', 'password'] : ['email', 'password'];
+  const fields = isSignUp ? ['name', 'email', 'role', 'hostel', 'password'] : ['email', 'password'];
 
   function update(field, value) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -33,6 +35,8 @@ export default function AuthPage({ mode }) {
     if (isSignUp && !values.name.trim()) found.name = 'Full name is required.';
     if (!values.email.trim()) found.email = 'Email is required.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) found.email = 'Please enter a valid email address.';
+    if (isSignUp && !values.role) found.role = 'Please choose who you are on campus.';
+    if (isSignUp && !values.hostel) found.hostel = 'Please choose where you stay.';
     if (!values.password) found.password = 'Password is required.';
     else if (isSignUp && values.password.length < 8) found.password = 'Password must be at least 8 characters.';
     return found;
@@ -51,7 +55,7 @@ export default function AuthPage({ mode }) {
     setBusy(true);
     try {
       const payload = { email: values.email.trim(), password: values.password };
-      if (isSignUp) await signUp({ ...payload, name: values.name.trim() });
+      if (isSignUp) await signUp({ ...payload, name: values.name.trim(), role: values.role, hostel: values.hostel });
       else await signIn(payload);
       navigate(from, { replace: true });
     } catch (error) {
@@ -74,7 +78,7 @@ export default function AuthPage({ mode }) {
         <header className="auth__header">
           <p className="auth__eyebrow">Share • Access • Repeat.</p>
           <h1>{isSignUp ? 'Create your account' : 'Sign in to UniLoop'}</h1>
-          <p>{isSignUp ? 'Join your campus community to list and rent items.' : 'Welcome back! Sign in to list items and manage your listings.'}</p>
+          <p>{isSignUp ? 'Join your campus community to book college facilities for free and rent items from peers.' : 'Welcome back! Sign in to book campus facilities and rent or list items.'}</p>
         </header>
 
         <form className="auth__card" onSubmit={handleSubmit} noValidate>
@@ -87,6 +91,23 @@ export default function AuthPage({ mode }) {
           {fields.map((field) => (
             <div className="auth__field" key={field}>
               <label htmlFor={field}>{LABELS[field]}</label>
+              {field === 'role' ? (
+                <select {...fieldProps(field)} value={values.role} onChange={(e) => update(field, e.target.value)}>
+                  <option value="">Choose one</option>
+                  {MEMBER_ROLES.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
+              ) : field === 'hostel' ? (
+                <select {...fieldProps(field)} value={values.hostel} onChange={(e) => update(field, e.target.value)}>
+                  <option value="">Choose one</option>
+                  {HOSTEL_OPTIONS.map((h) => (
+                    <option key={h} value={h}>
+                      {h === 'None' ? 'Not in a hostel (day scholar / faculty / staff)' : h}
+                    </option>
+                  ))}
+                </select>
+              ) : (
               <input
                 {...fieldProps(field)}
                 type={field === 'password' ? 'password' : field === 'email' ? 'email' : 'text'}
@@ -97,6 +118,8 @@ export default function AuthPage({ mode }) {
                 value={values[field]}
                 onChange={(e) => update(field, e.target.value)}
               />
+              )}
+              {field === 'hostel' && !errors.hostel && <p className="auth__hint">Decides which hostel washing machines and drying racks you can book. It can't be changed later.</p>}
               {field === 'password' && isSignUp && !errors.password && <p className="auth__hint">At least 8 characters.</p>}
               {errors[field] && (
                 <p id={`${field}-error`} className="auth__error">

@@ -29,7 +29,7 @@ This matrix records **who owns each piece of work according to their assigned Ag
 | — | Sprint 1 goal, backlog order, acceptance sign-off | Mridula (PO) |
 | — | Sprint 1 board, burndown, review & retro | Vedika Riana (SM) |
 
-### Sprint 2 — US-09 AI Assistant (5 pts) + US-11 AI Price Suggester + US-12 Campus Login
+### Sprint 2 — US-09 AI Assistant (5 pts) + US-12 Campus Login + US-04/US-05 Facilities (US-11 price suggester dropped per D6)
 
 | Task | Description | Owner |
 |---|---|---|
@@ -38,12 +38,12 @@ This matrix records **who owns each piece of work according to their assigned Ag
 | T-303 | "Ask UniLoop" search box on Browse page | Sanjay (Dev 1) |
 | T-304 | AI guardrail tests, 10-phrasing audit, AI bug report | Ashwin (QA) |
 | T-305 | Final release with AI on, `v2.0-final` tag | Kirupajai (Dev 2) with Sanjay (Dev 1) and Ashwin (QA) |
-| Price suggester — backend | `POST /api/ai/suggest-price`, ₹50–₹2,000 clamp | Kirupajai (Dev 2) |
-| Price suggester — frontend | "Suggest a price" button and "AI Suggestion" label on the form | Sanjay (Dev 1) |
-| Price suggester — QA | Price-band and override tests | Ashwin (QA) |
 | T-401, T-402 | Login: database link, sign-up/sign-in API, protected routes, My listings & remove API | Kirupajai (Dev 2) |
 | T-403, T-404 | Login: Sign in / Create account pages, header & Account tab, My listings page | Sanjay (Dev 1) |
 | T-405 | Login: 5 Gherkin scenarios on phone & desktop | Ashwin (QA) |
+| T-501, T-502 | Facilities: database, catalogue seed, no-double-booking rule, booking API | Kirupajai (Dev 2) |
+| T-503 | Facilities: home screen, Explore tabs, booking page, My bookings | Sanjay (Dev 1) |
+| T-504 | Facilities: 5 Gherkin scenarios with two accounts in different hostels | Ashwin (QA) |
 | — | Sprint 2 board, burndown, review & retro | Vedika Riana (SM) |
 
 ## 3. Capstone Submission Ownership

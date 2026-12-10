@@ -3,37 +3,30 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import MobileNav from './components/MobileNav.jsx';
 import RequireAuth from './auth/RequireAuth.jsx';
-import BrowsePage from './pages/BrowsePage.jsx';
+import LandingPage from './pages/LandingPage.jsx';
+import ExplorePage from './pages/ExplorePage.jsx';
+import FacilityPage from './pages/FacilityPage.jsx';
 import CreateListingPage from './pages/CreateListingPage.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import MyListingsPage from './pages/MyListingsPage.jsx';
 
-// Browse is open to everyone. Publishing and "My listings" need sign-in (US-12).
+const signedIn = (page) => <RequireAuth>{page}</RequireAuth>;
+
+// Spec 005: public home → sign in → Explore (campus facilities + peer rentals).
+// Everything except the home screen and the sign-in pages needs an account.
 export default function App() {
   return (
     <>
       <Header />
       <Routes>
-        <Route path="/" element={<BrowsePage />} />
-        <Route
-          path="/list"
-          element={
-            <RequireAuth>
-              <CreateListingPage />
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/account"
-          element={
-            <RequireAuth>
-              <MyListingsPage />
-            </RequireAuth>
-          }
-        />
+        <Route path="/" element={<LandingPage />} />
         <Route path="/signin" element={<AuthPage mode="signin" />} />
         <Route path="/signup" element={<AuthPage mode="signup" />} />
-        <Route path="*" element={<BrowsePage />} />
+        <Route path="/explore" element={signedIn(<ExplorePage />)} />
+        <Route path="/facilities/:id" element={signedIn(<FacilityPage />)} />
+        <Route path="/list" element={signedIn(<CreateListingPage />)} />
+        <Route path="/account" element={signedIn(<MyListingsPage />)} />
+        <Route path="*" element={<LandingPage />} />
       </Routes>
       <Footer />
       <MobileNav />

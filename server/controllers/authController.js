@@ -44,7 +44,7 @@ export async function signUp(req, res) {
     email: value.email,
     password: value.password,
     email_confirm: true,
-    user_metadata: { full_name: value.name },
+    user_metadata: { full_name: value.name, role: value.role, hostel: value.hostel },
   });
 
   if (error) {

@@ -1,3 +1,5 @@
+> **Status: DROPPED before release (10 Dec 2026).** The final Deliverable 6 says rental price suggestion is excluded from the Sprint 2 build so lenders keep full manual pricing control (Guardrail 2). The code was built and tested (see `specs/002-ai-assistant/ai-test-log.md`), then removed from the app. This spec is kept as a record for the Sprint Review and Retrospective.
+
 # Spec 003 — US-11 AI Price Suggester (Sprint 2)
 
 **Source:** Deliverable 6 (AI Governance & Risk Specification), §1 "Operational Purpose" (second use) and §3 "Guardrail 2 — Price Band Clamping, Attribution & Human Override"; domain model §4 "AI Assistant Guardrail".

@@ -7,10 +7,10 @@ UniLoop is a campus resource and asset sharing platform where campus members ren
 - **Browse and filter items** (US-02): see active listings newest first and filter by category, maximum price and the date/time window you need.
 
 **Sprint 2**
-- **AI Price Suggester** (US-11): on the List form, "Suggest a price" asks Gemini for a fair daily price. The server keeps it within ₹50–₹2,000 per day, labels it "AI Suggestion — You decide the final price", and the lender chooses the final price. Only the item name, category and details are sent.
 - **Ask UniLoop AI search** (US-09): type what you need in plain words (e.g. *"tripod this Saturday under ₹200"*). Google Gemini turns it into filters; results always come from the real database. Guardrails: personal data is removed before anything is sent to the AI, off-topic requests are refused, AI output is re-checked, and `AI_ENABLED=false` (or any AI failure) falls back to keyword search.
 
-- **Campus login & My listings** (US-12): create an account and sign in to publish items, use the price suggester, and see or remove your own listings. Browsing and AI search stay open to everyone.
+- **Campus login & My account** (US-12): a public home screen, then create an account (with your hostel) and sign in. Everything else, including browsing, needs sign-in.
+- **Campus facilities, free ₹0 booking** (US-04, US-05, Spec 005): the college catalogue from the domain model (classrooms, computer labs, library, auditorium, seminar halls, board rooms, lawns, cabins, dining hall, courts, TVs and notice boards) plus hostel washing machines and drying racks. Double-bookings are blocked by the database. Laundry is shown only to residents of the same hostel. Reception, Medical Room and Junk Storage are never shown.
 
 Payments are settled directly with the lender using their contact details. Payments, chat, and college facility / hostel / external bookings are out of scope (see the specs below).
 
@@ -27,10 +27,12 @@ Payments are settled directly with the lender using their contact details. Payme
 | [`specs/002-ai-assistant/plan.md`](specs/002-ai-assistant/plan.md) | AI architecture, API and settings |
 | [`specs/002-ai-assistant/tasks.md`](specs/002-ai-assistant/tasks.md) | Sprint 2 tasks T-301 to T-305 |
 | [`specs/002-ai-assistant/ai-test-log.md`](specs/002-ai-assistant/ai-test-log.md) | Real AI test results and AI-answer bug report |
-| [`specs/003-ai-price-suggester/spec.md`](specs/003-ai-price-suggester/spec.md) | Sprint 2 AI Price Suggester (US-11): ₹50–₹2,000 clamp, Gherkin criteria |
-| [`specs/003-ai-price-suggester/tasks.md`](specs/003-ai-price-suggester/tasks.md) | US-11 tasks T-311 to T-313 |
+| [`specs/003-ai-price-suggester/spec.md`](specs/003-ai-price-suggester/spec.md) | US-11 AI Price Suggester: **dropped** (final Deliverable 6 keeps pricing manual); kept for the record |
+| [`specs/003-ai-price-suggester/tasks.md`](specs/003-ai-price-suggester/tasks.md) | US-11 tasks (built, then removed before release) |
 | [`specs/004-login/spec.md`](specs/004-login/spec.md) | Sprint 2 Campus Login & My listings (US-12): rules, security, Gherkin criteria |
 | [`specs/004-login/tasks.md`](specs/004-login/tasks.md) | US-12 tasks T-401 to T-405 |
+| [`specs/005-campus-facilities/spec.md`](specs/005-campus-facilities/spec.md) | Campus facilities & hostel laundry booking (US-04, US-05): catalogue, rules R1–R7, Gherkin |
+| [`specs/005-campus-facilities/tasks.md`](specs/005-campus-facilities/tasks.md) | Tasks T-501 to T-504 |
 | [`docs/team-roles.md`](docs/team-roles.md) | Team roles and who owns each task, deliverable, metric and pitch part |
 | [`docs/ship-evidence.md`](docs/ship-evidence.md) | Release checklist, rollback plan, 6-point usability & accessibility check |
 | [`supabase/migrations/`](supabase/migrations/) | Database changes made after the first schema |

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import Hero from '../components/Hero.jsx';
 import AskUniLoop from '../components/AskUniLoop.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import ListingCard from '../components/ListingCard.jsx';
@@ -109,8 +108,7 @@ export default function BrowsePage() {
   }
 
   return (
-    <main className="container page">
-      <Hero />
+    <div className="browse">
 
       {published && (
         <p className="alert alert-success browse__published" role="status">
@@ -140,8 +138,8 @@ export default function BrowsePage() {
       <section className="browse__results" aria-labelledby="results-title" aria-busy={status === 'loading'}>
         <div className="browse__heading">
           <div>
-            <h2 id="results-title">Explore items</h2>
-            <p>Browse items shared by people across campus, newest first.</p>
+            <h2 id="results-title">Peer rentals</h2>
+            <p>Items students, faculty and staff rent out. Paid, and you settle directly with the lender.</p>
           </div>
           {status === 'ready' && listings.length > 0 && (
             <span className="browse__count">
@@ -184,6 +182,6 @@ export default function BrowsePage() {
           </div>
         )}
       </section>
-    </main>
+    </div>
   );
 }

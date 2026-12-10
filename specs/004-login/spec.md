@@ -10,7 +10,7 @@
 ## Scope
 **IN**
 - Create account (name, email, password ≥ 8 characters), sign in, sign out. The user stays signed in on that device.
-- **Signed in required:** publishing a listing, "My listings", AI price suggestion.
+- **Signed in required:** everything except the home screen (Spec 005): browsing, AI search, facilities, publishing, My account.
 - **Open to everyone:** browsing, filters and "Ask UniLoop" AI search — the capstone requires that a stranger can open the live link and use the AI.
 - Every new listing is linked to the account that published it.
 - **My listings:** see all my listings (including ended ones) and remove one (its photo is deleted too).

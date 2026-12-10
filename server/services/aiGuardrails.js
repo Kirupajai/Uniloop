@@ -87,29 +87,3 @@ export function extractKeywords(text) {
   );
   return [...new Set(words)].slice(0, 5);
 }
-
-// ---------------------------------------------------------------------------
-// US-11: AI Price Suggester guardrails (Deliverable 6, Guardrail 2)
-// ---------------------------------------------------------------------------
-
-export const PRICE_BAND = { min: 50, max: 2000 }; // ₹ per day
-export const PRICE_LABEL = 'AI Suggestion — You decide the final price';
-export const PRICE_FALLBACK_MESSAGE = 'AI Assistant is temporarily unavailable — please set your own price.';
-export const PRICE_OFF_TOPIC_MESSAGE = 'Describe a real item in the name and details first, then ask for a suggestion.';
-
-/**
- * Guardrail 2: clamps the AI's range into the safe band (₹50–₹2,000/day),
- * rounds to the nearest ₹10 and makes sure low ≤ high.
- * Returns null when the AI gave no usable numbers.
- */
-export function clampPriceRange(low, high) {
-  const usable = [low, high].filter((n) => typeof n === 'number' && Number.isFinite(n) && n > 0);
-  if (usable.length === 0) return null;
-
-  const clamp = (n) => Math.min(PRICE_BAND.max, Math.max(PRICE_BAND.min, Math.round(n / 10) * 10));
-  const values = usable.map(clamp).sort((a, b) => a - b);
-  const result = { low: values[0], high: values[values.length - 1] };
-  const original = usable.map((n) => Math.round(n / 10) * 10);
-  result.clamped = original.some((n) => n < PRICE_BAND.min || n > PRICE_BAND.max);
-  return result;
-}

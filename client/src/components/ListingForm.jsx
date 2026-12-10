@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createListing } from '../services/api.js';
 import { CATEGORIES, localInputToIso, nowLocalInput } from '../utils/format.js';
 import { ImageIcon } from './Icons.jsx';
-import PriceSuggester from './PriceSuggester.jsx';
 import './ListingForm.css';
 
 // Same names the backend uses, so its error messages land on the right field.
@@ -267,12 +266,6 @@ export default function ListingForm({ onPublished }) {
           />
         </div>
         {fieldError('price_inr')}
-        <PriceSuggester
-          itemName={values.item_name}
-          category={values.category}
-          details={values.info_details}
-          onUse={(price) => update('price_inr', price)}
-        />
       </div>
 
       {/* 5. Available Time Frame */}

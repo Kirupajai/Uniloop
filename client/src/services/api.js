@@ -103,14 +103,9 @@ export function askUniLoop(query) {
   return request('/api/ai/search', json('POST', { query }));
 }
 
-/** US-11: AI price suggestion (sign-in required). Sends only the item's name, category and details. */
-export function suggestPrice({ item_name, category, info_details }) {
-  return request('/api/ai/suggest-price', json('POST', { item_name, category, info_details }));
-}
-
 /** US-12: create an account; signs the user in. */
-export async function signUp({ name, email, password }) {
-  const result = await request('/api/auth/signup', json('POST', { name, email, password }));
+export async function signUp({ name, email, password, role, hostel }) {
+  const result = await request('/api/auth/signup', json('POST', { name, email, password, role, hostel }));
   setSession(result);
   return result.user;
 }
@@ -138,4 +133,29 @@ export async function loadCurrentUser() {
 export async function signOut() {
   await request('/api/auth/logout', { method: 'POST' }).catch(() => {});
   setSession(null);
+}
+
+/** Spec 005: campus facilities this person may see (restricted rooms and other hostels' laundry are hidden by the server). */
+export function getFacilities(category = '') {
+  return request(`/api/campus-assets${category ? `?category=${encodeURIComponent(category)}` : ''}`);
+}
+
+/** Spec 005: one facility + its booked times for the next 14 days. */
+export function getFacility(id) {
+  return request(`/api/campus-assets/${encodeURIComponent(id)}`);
+}
+
+/** Spec 005: book a facility (₹0). A clash comes back as 409 "Slot Already Booked". */
+export function bookFacility(id, { starts_at, ends_at, purpose }) {
+  return request(`/api/campus-assets/${encodeURIComponent(id)}/bookings`, json('POST', { starts_at, ends_at, purpose }));
+}
+
+/** Spec 005: my facility bookings. */
+export function getMyBookings() {
+  return request('/api/bookings/mine');
+}
+
+/** Spec 005: cancel one of my bookings. */
+export function cancelBooking(id) {
+  return request(`/api/bookings/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }

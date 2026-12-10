@@ -48,3 +48,6 @@ Response time: about 0.6–1.2 seconds per search.
 | 8 | Empty name, invalid category | HTTP 400 naming both fields | ✅ |
 
 **Incident (same day):** Google returned *HTTP 503 "model is currently experiencing high demand"* and one 8-second timeout during testing. The fallback message appeared and the form kept working (P5 ✅). Fix: the backend now retries once after 1 second when Google reports overload. **Demo risk:** if Google is overloaded during the presentation, the fallback message will show — this is the designed behaviour.
+
+## 10 Dec 2026: US-11 price suggester removed
+The final Deliverable 6 excludes AI price suggestion, so `POST /api/ai/suggest-price` and the "Suggest a price" button were removed before release. The AI feature is now natural-language search only, which matches D6 §1.

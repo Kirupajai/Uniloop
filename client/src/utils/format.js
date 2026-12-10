@@ -2,6 +2,10 @@
 
 export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Calculators', 'Cameras', 'Books & Gear', 'Other'];
 
+export const FACILITY_CATEGORIES = ['Academic Spaces', 'Event & Seminar Venues', 'Offices, Cabins & Support', 'Sports & Recreation', 'Campus Media', 'Hostel Appliances'];
+export const MEMBER_ROLES = ['Student', 'Regular Faculty', 'Visiting Faculty', 'Supporting / Admin Staff'];
+export const HOSTEL_OPTIONS = ['Boys Hostel', 'Girls Hostel', 'Guest House', 'None'];
+
 export function formatPrice(value) {
   return `₹${Number(value).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 }

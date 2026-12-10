@@ -15,7 +15,7 @@ export default function CreateListingPage() {
           <p>Earn from things you're not using. All fields are required.</p>
         </header>
         <div className="create-listing__card">
-          <ListingForm onPublished={(listing) => navigate('/', { state: { published: listing.item_name } })} />
+          <ListingForm onPublished={(listing) => navigate('/explore?tab=rentals', { state: { published: listing.item_name } })} />
         </div>
       </div>
     </main>

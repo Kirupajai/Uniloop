@@ -2,7 +2,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import './Layout.css';
 
-// Top bar from the Figma "Explore" frame: Explore + My listings, and "Sign in" on the right (US-12).
+// Signed out: logo + Sign in / Create account. Signed in: Explore, List an item, Account (Spec 005).
 export default function Header() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
@@ -15,21 +15,23 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="brand" aria-label="UniLoop home">
+        <Link to={user ? '/explore' : '/'} className="brand" aria-label="UniLoop home">
           UniLoop
         </Link>
 
         <nav className="site-nav" aria-label="Main">
-          <NavLink to="/" end className="site-nav__link">
-            Explore
-          </NavLink>
-          <NavLink to="/list" className="site-nav__link">
-            List an item
-          </NavLink>
           {user && (
-            <NavLink to="/account" className="site-nav__link">
-              My listings
-            </NavLink>
+            <>
+              <NavLink to="/explore" className="site-nav__link">
+                Explore
+              </NavLink>
+              <NavLink to="/list" className="site-nav__link">
+                List an item
+              </NavLink>
+              <NavLink to="/account" className="site-nav__link">
+                My account
+              </NavLink>
+            </>
           )}
         </nav>
 
@@ -44,9 +46,14 @@ export default function Header() {
               </button>
             </>
           ) : (
-            <Link to="/signin" className="btn btn-primary btn-sm">
-              Sign in
-            </Link>
+            <>
+              <Link to="/signin" className="btn btn-secondary btn-sm">
+                Sign in
+              </Link>
+              <Link to="/signup" className="btn btn-primary btn-sm site-header__join">
+                Create account
+              </Link>
+            </>
           )}
         </div>
       </div>
