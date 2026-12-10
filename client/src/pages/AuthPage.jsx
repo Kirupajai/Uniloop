@@ -4,12 +4,14 @@ import { useAuth } from '../auth/AuthContext.jsx';
 import './AuthPage.css';
 
 import { HOSTEL_OPTIONS, MEMBER_ROLES } from '../utils/format.js';
+import usePageTitle from '../utils/usePageTitle.js';
 
 const LABELS = { name: 'Full name', email: 'Email', role: 'I am a', hostel: 'Where do you stay?', password: 'Password' };
 
 /** US-12: "Sign in" and "Create account" share this page (mode decides which). */
 export default function AuthPage({ mode }) {
   const isSignUp = mode === 'signup';
+  usePageTitle(isSignUp ? 'Create account' : 'Sign in');
   const { user, signIn, signUp } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -78,7 +80,7 @@ export default function AuthPage({ mode }) {
         <header className="auth__header">
           <p className="auth__eyebrow">Share • Access • Repeat.</p>
           <h1>{isSignUp ? 'Create your account' : 'Sign in to UniLoop'}</h1>
-          <p>{isSignUp ? 'Join your campus community to book college facilities for free and rent items from peers.' : 'Welcome back! Sign in to book campus facilities and rent or list items.'}</p>
+          <p>{isSignUp ? 'Book campus facilities and rent from people on campus.' : 'Welcome back.'}</p>
         </header>
 
         <form className="auth__card" onSubmit={handleSubmit} noValidate>
@@ -119,7 +121,7 @@ export default function AuthPage({ mode }) {
                 onChange={(e) => update(field, e.target.value)}
               />
               )}
-              {field === 'hostel' && !errors.hostel && <p className="auth__hint">Decides which hostel washing machines and drying racks you can book. It can't be changed later.</p>}
+              {field === 'hostel' && !errors.hostel && <p className="auth__hint">Sets which laundry machines you can book.</p>}
               {field === 'password' && isSignUp && !errors.password && <p className="auth__hint">At least 8 characters.</p>}
               {errors[field] && (
                 <p id={`${field}-error`} className="auth__error">

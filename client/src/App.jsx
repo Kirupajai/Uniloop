@@ -6,6 +6,7 @@ import RequireAuth from './auth/RequireAuth.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import ExplorePage from './pages/ExplorePage.jsx';
 import FacilityPage from './pages/FacilityPage.jsx';
+import RentalPage from './pages/RentalPage.jsx';
 import CreateListingPage from './pages/CreateListingPage.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import MyListingsPage from './pages/MyListingsPage.jsx';
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/signup" element={<AuthPage mode="signup" />} />
         <Route path="/explore" element={signedIn(<ExplorePage />)} />
         <Route path="/facilities/:id" element={signedIn(<FacilityPage />)} />
+        <Route path="/rentals/:id" element={signedIn(<RentalPage />)} />
         <Route path="/list" element={signedIn(<CreateListingPage />)} />
         <Route path="/account" element={signedIn(<MyListingsPage />)} />
         <Route path="*" element={<LandingPage />} />

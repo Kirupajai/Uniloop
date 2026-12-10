@@ -1,7 +1,7 @@
 // Server-side rules for a new P2P listing (constitution §3, spec.md US-01).
 // Never trust the browser: every field is checked again here.
 
-export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Calculators', 'Cameras', 'Books & Gear', 'Other'];
+export const CATEGORIES = ['Vehicles', 'Electronics', 'Utensils & Cookware', 'Stationery', 'Gym & Workout', 'Health Aids', 'Other'];
 
 const MAX_LENGTH = {
   item_name: 100,
@@ -121,7 +121,7 @@ export function validateListing(body = {}, file, now = new Date()) {
 
 /**
  * Checks the Browse filters sent in the address, e.g.
- * /api/p2p-listings?category=Tripods&maxPrice=200&neededFrom=...&neededTo=...
+ * /api/p2p-listings?category=Electronics&maxPrice=200&neededFrom=...&neededTo=...
  * Every filter is optional. Empty values (or category "All") mean "no filter".
  * @returns {{ errors: object, filters: object }}
  */

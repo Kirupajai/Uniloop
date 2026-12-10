@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AskUniLoop from '../components/AskUniLoop.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import ListingCard from '../components/ListingCard.jsx';
@@ -139,7 +139,7 @@ export default function BrowsePage() {
         <div className="browse__heading">
           <div>
             <h2 id="results-title">Peer rentals</h2>
-            <p>Items students, faculty and staff rent out. Paid, and you settle directly with the lender.</p>
+            <p>Pay the lender directly.</p>
           </div>
           {status === 'ready' && listings.length > 0 && (
             <span className="browse__count">
@@ -177,7 +177,11 @@ export default function BrowsePage() {
         {status === 'ready' && listings.length > 0 && (
           <div className="listing-grid">
             {listings.map((listing) => (
-              <ListingCard key={listing.id} listing={listing} />
+              <ListingCard key={listing.id} listing={listing}>
+                <Link to={`/rentals/${listing.id}`} className="btn btn-primary btn-sm listing-card__book">
+                  Book
+                </Link>
+              </ListingCard>
             ))}
           </div>
         )}

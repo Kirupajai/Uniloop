@@ -63,3 +63,30 @@ Then I see the home screen with Sign in / Create account, and no listings or fac
 
 ## Out of scope (still dropped)
 Admin catalogue editing screen (US-03 UI), Non-College Day calendar and external pricing (US-06), external portal (US-07), payments, and approval workflows.
+
+## Team feedback round (11 Dec 2026)
+
+Requested in the team review (Product Owner: Mridula; QA: Ashwin). Database change: `supabase/migrations/2026-12-11_team_feedback.sql`.
+
+| # | Change | Requested by |
+|---|---|---|
+| F1 | Facility list shown as compact rows grouped by type; icons drawn in the page (no image files); contact shown once, on the facility page ("Reception desk") | Mridula |
+| F2 | Classrooms, Seminar Halls and Dining Hall ask for **VIP chairs** and **Common chairs** (0–1000) when booking | Mridula |
+| F3 | Campus Media adds Speakers, Microphones, Spot Lights, Serial Lights, Projector | Mridula |
+| F4 | Peer-rental categories: Vehicles, Electronics, Utensils & Cookware, Stationery, Gym & Workout, Health Aids, Other (old categories mapped, no listing lost) | Mridula |
+| F5 | **Book** button on peer rentals: pick a time inside the lender's window; overlaps blocked (409 "Slot Already Booked"); the lender sees who booked under My account; payment stays directly with the lender | Ashwin |
+| F6 | Less text: one sign-in button per page, short greeting instead of the banner, tap-a-slot hour grid, page titles, logo and tab icon | Team |
+
+```gherkin
+Scenario: Seating asked for a seminar hall
+  Given I am signed in
+  When I book Seminar Hall 1 for 10 am – 12 pm with 8 VIP chairs and 120 common chairs
+  Then the booking is saved with those chair counts and shown under My bookings
+
+Scenario: Two people cannot rent the same item at the same time
+  Given someone has booked "Test kettle" from 10 am to 3 pm
+  When I try to book it from 2 pm to 4 pm
+  Then I see "Slot Already Booked"
+```
+
+Checked 11 Dec on local API: 24/24 checks passed (chairs saved and validated, 51 facilities for a hostel resident, new categories, rental booking, overlap 409, lender window, own-item block, cancel rules, signed-out 401).

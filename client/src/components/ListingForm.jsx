@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createListing } from '../services/api.js';
-import { CATEGORIES, localInputToIso, nowLocalInput } from '../utils/format.js';
+import { CATEGORIES, CATEGORY_HINTS, localInputToIso, nowLocalInput } from '../utils/format.js';
 import { ImageIcon } from './Icons.jsx';
 import './ListingForm.css';
 
@@ -193,7 +193,7 @@ export default function ListingForm({ onPublished }) {
           <option value="">Choose a category</option>
           {CATEGORIES.map((category) => (
             <option key={category} value={category}>
-              {category}
+              {CATEGORY_HINTS[category] ? `${category} (${CATEGORY_HINTS[category]})` : category}
             </option>
           ))}
         </select>

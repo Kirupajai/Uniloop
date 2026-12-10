@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { getMyListings, removeListing } from '../services/api.js';
 import ListingCard from '../components/ListingCard.jsx';
+import { formatTimeFrame } from '../utils/format.js';
 import MyBookings from '../components/MyBookings.jsx';
+import usePageTitle from '../utils/usePageTitle.js';
 import './MyListingsPage.css';
 
 /** US-12: the signed-in member's own listings, with Remove. */
 export default function MyListingsPage() {
+  usePageTitle('My account');
   const { user } = useAuth();
   const [listings, setListings] = useState([]);
   const [status, setStatus] = useState('loading');
@@ -96,6 +99,20 @@ export default function MyListingsPage() {
               listing={listing}
               badge={new Date(listing.available_to).getTime() <= now ? 'Ended' : null}
             >
+              {listing.bookings?.length > 0 && (
+                <div className="lender-bookings">
+                  <strong>Booked by</strong>
+                  <ul>
+                    {listing.bookings.map((b) => (
+                      <li key={b.id}>
+                        {b.renter.name} · {formatTimeFrame(b.starts_at, b.ends_at)}
+                        {b.renter.email && <> · <a href={`mailto:${b.renter.email}`}>{b.renter.email}</a></>}
+                        {b.note ? ` · “${b.note}”` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <button
                 type="button"
                 className="btn btn-secondary btn-sm my-listings__remove"

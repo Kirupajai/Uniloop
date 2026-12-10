@@ -1,12 +1,12 @@
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
-import Hero from '../components/Hero.jsx';
+import usePageTitle from '../utils/usePageTitle.js';
 import FacilitiesPanel from '../components/FacilitiesPanel.jsx';
 import BrowsePage from './BrowsePage.jsx';
 import './ExplorePage.css';
 
 const TABS = [
-  { id: 'facilities', label: 'Campus facilities', note: 'Free · ₹0' },
+  { id: 'facilities', label: 'Campus facilities', note: 'Free' },
   { id: 'rentals', label: 'Peer rentals', note: 'Paid' },
 ];
 
@@ -15,10 +15,11 @@ export default function ExplorePage() {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'rentals' ? 'rentals' : 'facilities';
+  usePageTitle(tab === 'rentals' ? 'Peer rentals' : 'Campus facilities');
 
   return (
     <main className="container page">
-      <Hero title={`Hi ${user.name.split(' ')[0]}, what do you need today?`} />
+      <h1 className="explore__greeting">Hi {user.name.split(' ')[0]}, what do you need today?</h1>
 
       <div className="explore-tabs" role="tablist" aria-label="What to explore">
         {TABS.map((t) => (

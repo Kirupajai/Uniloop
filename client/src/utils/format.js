@@ -1,6 +1,9 @@
 // Small helpers for showing prices and dates the same way everywhere.
 
-export const CATEGORIES = ['Laptops', 'Tripods', 'Tablets', 'Vehicles', 'Calculators', 'Cameras', 'Books & Gear', 'Other'];
+export const CATEGORIES = ['Vehicles', 'Electronics', 'Utensils & Cookware', 'Stationery', 'Gym & Workout', 'Health Aids', 'Other'];
+
+/** Short hint under each rental category in the form and filters. */
+export const CATEGORY_HINTS = { 'Health Aids': 'Ice packs, heat pads' };
 
 export const FACILITY_CATEGORIES = ['Academic Spaces', 'Event & Seminar Venues', 'Offices, Cabins & Support', 'Sports & Recreation', 'Campus Media', 'Hostel Appliances'];
 export const MEMBER_ROLES = ['Student', 'Regular Faculty', 'Visiting Faculty', 'Supporting / Admin Staff'];
@@ -11,7 +14,7 @@ export function formatPrice(value) {
 }
 
 const dayFormat = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-const timeFormat = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+const timeFormat = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
 
 function formatDateTime(iso) {
   const date = new Date(iso);

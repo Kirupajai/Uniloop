@@ -4,6 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { uploadPhoto } from '../middleware/upload.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { createListing, listListings, myListings, removeListing } from '../controllers/p2pListingsController.js';
+import { getListing, bookListing } from '../controllers/rentalBookingsController.js';
 
 const router = Router();
 
@@ -24,6 +25,10 @@ router.get('/', requireAuth, listListings);
 
 // GET /api/p2p-listings/mine — my listings (US-12)
 router.get('/mine', requireAuth, myListings);
+
+// GET /api/p2p-listings/:id and POST /:id/bookings — book a peer rental (team feedback)
+router.get('/:id', requireAuth, getListing);
+router.post('/:id/bookings', requireAuth, bookListing);
 
 // DELETE /api/p2p-listings/:id — remove my listing (US-12)
 router.delete('/:id', requireAuth, removeListing);

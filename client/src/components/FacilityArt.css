@@ -1,0 +1,27 @@
+.facility-art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+}
+
+.facility-art svg {
+  width: 60%;
+  height: 60%;
+}
+
+.facility-art--sm {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+}
+
+.facility-art--lg {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+}
+
+.facility-art--lg svg {
+  width: auto;
+  height: 55%;
+}

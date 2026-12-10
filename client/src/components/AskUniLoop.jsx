@@ -45,7 +45,7 @@ export default function AskUniLoop({ onResult }) {
           type="text"
           value={query}
           maxLength={MAX_LENGTH}
-          placeholder='Ask UniLoop, e.g. "tripod this Saturday under ₹200"'
+          placeholder='e.g. "scooter Saturday under ₹300"'
           onChange={(event) => setQuery(event.target.value)}
           aria-describedby="ask-hint"
         />
@@ -62,7 +62,7 @@ export default function AskUniLoop({ onResult }) {
         </p>
       ) : (
         <p id="ask-hint" className="ask__hint">
-          Describe the item, when you need it and your budget. Never type phone numbers here.
+          Ask in plain words. Don’t include phone numbers.
         </p>
       )}
     </form>

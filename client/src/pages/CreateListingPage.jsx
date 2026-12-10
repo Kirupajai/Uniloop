@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import ListingForm from '../components/ListingForm.jsx';
+import usePageTitle from '../utils/usePageTitle.js';
 import './CreateListingPage.css';
 
 /** "List an Item" page (T-103, US-01). After publishing, go to Browse where the item appears first. */
 export default function CreateListingPage() {
+  usePageTitle('List an item');
   const navigate = useNavigate();
 
   return (

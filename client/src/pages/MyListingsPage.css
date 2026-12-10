@@ -115,3 +115,25 @@
   color: var(--color-text-muted);
   font-size: 0.8125rem;
 }
+
+.listing-card__actions {
+  flex-wrap: wrap;
+}
+
+.lender-bookings {
+  width: 100%;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-tint);
+  font-size: 0.8125rem;
+}
+
+.lender-bookings ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.bookings__item .facility-art {
+  width: 48px;
+  height: 48px;
+}

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { cancelBooking, getMyBookings } from '../services/api.js';
-import { formatTimeFrame } from '../utils/format.js';
+import { cancelBooking, cancelRentalBooking, getMyBookings } from '../services/api.js';
+import { formatPrice, formatTimeFrame } from '../utils/format.js';
+import FacilityArt from './FacilityArt.jsx';
 
-/** Spec 005: my facility bookings (₹0), with Cancel for upcoming ones. */
+/** My facility bookings (free) and the peer rentals I booked, with Cancel for upcoming ones. */
 export default function MyBookings() {
-  const [bookings, setBookings] = useState([]);
+  const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -14,9 +15,13 @@ export default function MyBookings() {
   useEffect(() => {
     let active = true;
     getMyBookings()
-      .then((data) => {
+      .then(({ facilities, rentals }) => {
         if (!active) return;
-        setBookings(data);
+        const all = [
+          ...facilities.map((b) => ({ ...b, kind: 'facility', name: b.asset.name })),
+          ...rentals.map((b) => ({ ...b, kind: 'rental', name: b.listing.item_name })),
+        ].sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+        setItems(all);
         setStatus('ready');
       })
       .catch((problem) => {
@@ -30,14 +35,14 @@ export default function MyBookings() {
   }, []);
 
   async function handleCancel(booking) {
-    if (!window.confirm(`Cancel your booking of ${booking.asset.name}?`)) return;
+    if (!window.confirm(`Cancel your booking of ${booking.name}?`)) return;
     setBusyId(booking.id);
     setError('');
     setNotice('');
     try {
-      await cancelBooking(booking.id);
-      setBookings((current) => current.filter((b) => b.id !== booking.id));
-      setNotice(`Your booking of ${booking.asset.name} was cancelled.`);
+      await (booking.kind === 'rental' ? cancelRentalBooking(booking.id) : cancelBooking(booking.id));
+      setItems((current) => current.filter((b) => b.id !== booking.id));
+      setNotice(`Booking of ${booking.name} cancelled.`);
     } catch (problem) {
       setError(problem.message);
     } finally {
@@ -51,28 +56,34 @@ export default function MyBookings() {
     <section className="account__section" aria-labelledby="bookings-title">
       <div className="account__section-head">
         <h2 id="bookings-title">My bookings</h2>
-        <Link to="/explore" className="btn btn-secondary btn-sm">Book a facility</Link>
+        <Link to="/explore" className="btn btn-secondary btn-sm">Book something</Link>
       </div>
       <div aria-live="polite">
         {notice && <div className="alert alert-success">{notice}</div>}
         {error && <div className="alert alert-error" role="alert">{error}</div>}
       </div>
-      {status === 'loading' && <p className="my-listings__muted">Loading your bookings…</p>}
-      {status === 'ready' && bookings.length === 0 && (
-        <p className="my-listings__muted">No bookings yet. Classrooms, labs, courts and your hostel laundry are free to book.</p>
-      )}
-      {bookings.length > 0 && (
+      {status === 'loading' && <p className="my-listings__muted">Loading…</p>}
+      {status === 'ready' && items.length === 0 && <p className="my-listings__muted">No bookings yet.</p>}
+      {items.length > 0 && (
         <ul className="bookings">
-          {bookings.map((b) => {
+          {items.map((b) => {
             const past = new Date(b.ends_at).getTime() <= now;
+            const chairs = [b.vip_chairs ? `${b.vip_chairs} VIP chairs` : '', b.common_chairs ? `${b.common_chairs} chairs` : ''].filter(Boolean);
             return (
-              <li key={b.id} className="bookings__item">
-                <img src={b.asset.photo_url} alt="" className="bookings__img" />
+              <li key={`${b.kind}-${b.id}`} className="bookings__item">
+                {b.kind === 'facility' ? (
+                  <FacilityArt name={b.asset.name} category={b.asset.category} />
+                ) : (
+                  <img src={b.listing.photo_url} alt="" className="bookings__img" />
+                )}
                 <div className="bookings__info">
-                  <strong>{b.asset.name}</strong>
+                  <strong>{b.name}</strong>
                   <span>{formatTimeFrame(b.starts_at, b.ends_at)}</span>
                   <span className="bookings__sub">
-                    {b.asset.category} · ₹0 Free{b.purpose ? ` · ${b.purpose}` : ''}
+                    {b.kind === 'facility' ? 'Free' : `${formatPrice(b.listing.price_inr)} · ${b.listing.contact_details}`}
+                    {chairs.length ? ` · ${chairs.join(', ')}` : ''}
+                    {b.purpose ? ` · ${b.purpose}` : ''}
+                    {b.note ? ` · ${b.note}` : ''}
                     {past ? ' · Finished' : ''}
                   </span>
                 </div>

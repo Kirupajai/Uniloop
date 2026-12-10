@@ -146,11 +146,11 @@ export function getFacility(id) {
 }
 
 /** Spec 005: book a facility (₹0). A clash comes back as 409 "Slot Already Booked". */
-export function bookFacility(id, { starts_at, ends_at, purpose }) {
-  return request(`/api/campus-assets/${encodeURIComponent(id)}/bookings`, json('POST', { starts_at, ends_at, purpose }));
+export function bookFacility(id, body) {
+  return request(`/api/campus-assets/${encodeURIComponent(id)}/bookings`, json('POST', body));
 }
 
-/** Spec 005: my facility bookings. */
+/** Spec 005 + peer rentals: { facilities: [...], rentals: [...] } I booked. */
 export function getMyBookings() {
   return request('/api/bookings/mine');
 }
@@ -158,4 +158,19 @@ export function getMyBookings() {
 /** Spec 005: cancel one of my bookings. */
 export function cancelBooking(id) {
   return request(`/api/bookings/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
+
+/** Peer rentals: one active listing + its booked times. */
+export function getListing(id) {
+  return request(`/api/p2p-listings/${encodeURIComponent(id)}`);
+}
+
+/** Peer rentals: book an item for a time inside the lender's window. A clash is 409 "Slot Already Booked". */
+export function bookListing(id, { starts_at, ends_at, note }) {
+  return request(`/api/p2p-listings/${encodeURIComponent(id)}/bookings`, json('POST', { starts_at, ends_at, note }));
+}
+
+/** Peer rentals: cancel a rental I booked. */
+export function cancelRentalBooking(id) {
+  return request(`/api/bookings/rentals/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }

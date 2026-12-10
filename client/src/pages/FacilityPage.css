@@ -28,13 +28,6 @@
   box-shadow: var(--shadow-card);
 }
 
-.facility__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
 .facility__body {
   padding: var(--space-5);
 }
@@ -50,26 +43,6 @@
   color: var(--color-text-muted);
 }
 
-.facility__meta {
-  display: grid;
-  gap: var(--space-3);
-  margin: var(--space-4) 0 0;
-}
-
-.facility__meta dt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-}
-
-.facility__meta dd {
-  margin: 2px 0 0;
-  font-size: 0.9375rem;
-}
-
 .facility__form {
   display: flex;
   flex-direction: column;
@@ -81,12 +54,6 @@
   margin: 0;
   font-size: 1.25rem;
   color: var(--color-navy);
-}
-
-.facility__hint {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
 }
 
 .facility__row {
@@ -126,67 +93,179 @@
   color: var(--color-error);
 }
 
-.facility__price {
-  display: flex;
-  justify-content: space-between;
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-success-bg);
-  color: var(--color-success);
-}
-
 .facility__submit {
   width: 100%;
-}
-
-.facility__booked {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-}
-
-.facility__booked h3 {
-  margin: 0 0 var(--space-2);
-  font-size: 0.9375rem;
-}
-
-.facility__booked p {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.facility__booked ul {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.875rem;
-}
-
-.facility__booked li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.facility__pill {
-  flex: none;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--color-error-bg);
-  color: var(--color-error);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.facility__pill--mine {
-  background: var(--color-tint);
-  color: var(--color-royal);
 }
 
 .facility-free {
   font-weight: 700;
   font-size: 0.875rem;
   color: var(--color-success);
+}
+
+.facility__contact {
+  margin-top: var(--space-3) !important;
+  font-size: 0.875rem;
+}
+
+.slots {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.slots legend {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.slots__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+}
+
+.slot {
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.slot--free:hover {
+  border-color: var(--color-royal);
+}
+
+.slot--booked,
+.slots__key .slot--booked {
+  background: #eef2f7;
+  color: #94a3b8;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slot--closed {
+  background: transparent;
+  color: #cbd5e1;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.slot--mine,
+.slots__key .slot--mine {
+  background: var(--color-tint);
+  color: var(--color-royal);
+  border-color: var(--color-royal);
+  cursor: default;
+}
+
+.slot--selected {
+  background: var(--color-royal);
+  border-color: var(--color-royal);
+  color: #fff;
+}
+
+.slots__key {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.slots__key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slots__key i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+  background: var(--color-surface);
+}
+
+.facility-skeleton {
+  height: 420px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 50%, #eef2f7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.rental__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eef2f7;
+}
+
+.rental__meta {
+  display: grid;
+  gap: 6px;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.rental__meta li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rental__pay {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.rental__booked {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+.rental__booked h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.rental__booked ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rental__mine {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-tint);
+  color: var(--color-royal);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .rental__dates {
+    grid-template-columns: 1fr;
+  }
+}
+
+.facility__field input {
+  min-width: 0;
 }

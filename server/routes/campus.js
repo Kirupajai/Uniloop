@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { requireAuth } from '../middleware/requireAuth.js';
-import { listAssets, getAsset, bookAsset, myBookings, cancelBooking } from '../controllers/campusController.js';
+import { listAssets, getAsset, bookAsset, myBookings, cancelBooking, cancelRentalBooking } from '../controllers/campusController.js';
 
 export const campusAssetsRouter = Router();
 export const bookingsRouter = Router();
@@ -22,4 +22,5 @@ campusAssetsRouter.post('/:id/bookings', bookingLimiter, bookAsset);
 
 bookingsRouter.use(requireAuth);
 bookingsRouter.get('/mine', myBookings);
+bookingsRouter.delete('/rentals/:id', cancelRentalBooking);
 bookingsRouter.delete('/:id', cancelBooking);

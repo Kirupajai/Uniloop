@@ -16,6 +16,11 @@ export default function Header() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link to={user ? '/explore' : '/'} className="brand" aria-label="UniLoop home">
+          <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#0f2d6b" />
+            <circle cx="13" cy="16" r="6.5" fill="none" stroke="#fff" strokeWidth="3" />
+            <circle cx="19" cy="16" r="6.5" fill="none" stroke="#38bdf8" strokeWidth="3" />
+          </svg>
           UniLoop
         </Link>
 
@@ -49,9 +54,6 @@ export default function Header() {
             <>
               <Link to="/signin" className="btn btn-secondary btn-sm">
                 Sign in
-              </Link>
-              <Link to="/signup" className="btn btn-primary btn-sm site-header__join">
-                Create account
               </Link>
             </>
           )}

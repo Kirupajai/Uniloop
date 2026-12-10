@@ -5,6 +5,7 @@ import { supabase, LISTINGS_TABLE, PHOTO_BUCKET } from '../config/supabase.js';
 import { validateListing, validateListingFilters } from '../validation/listing.js';
 import { ALLOWED_PHOTO_TYPES } from '../middleware/upload.js';
 import { PUBLIC_COLUMNS, searchListings } from '../services/listingSearch.js';
+import { bookingsOnMyListings } from './rentalBookingsController.js';
 
 /**
  * POST /api/p2p-listings  (T-102, US-01)
@@ -78,7 +79,8 @@ export async function myListings(req, res) {
     .eq('owner_id', req.user.id)
     .order('created_at', { ascending: false });
   if (error) throw new Error(`Loading my listings failed: ${error.message}`);
-  return res.json(data);
+  const bookings = await bookingsOnMyListings(data.map((l) => l.id));
+  return res.json(data.map((l) => ({ ...l, bookings: bookings[l.id] || [] })));
 }
 
 /**

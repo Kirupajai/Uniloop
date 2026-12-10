@@ -110,6 +110,7 @@
 
 .landing__steps li {
   display: flex;
+  align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
   background: var(--color-surface);
@@ -130,24 +131,8 @@
 }
 
 .landing__steps h3 {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 0.9375rem;
   color: var(--color-navy);
 }
 
-.landing__steps p {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.landing__note {
-  margin: var(--space-4) 0 0;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-.landing__bottom-cta {
-  margin-top: var(--space-5);
-  text-align: center;
-}
