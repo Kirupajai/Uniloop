@@ -1,0 +1,101 @@
+.hero {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-6) var(--space-5);
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #dbeafe;
+}
+
+.hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 12ch;
+}
+
+.hero__subtitle {
+  margin: var(--space-3) 0 0;
+  font-size: 0.9375rem;
+  color: #dbeafe;
+  max-width: 40ch;
+}
+
+/* Decorative loop pattern (desktop only) */
+.hero__art {
+  display: none;
+  position: relative;
+  background: linear-gradient(135deg, var(--color-royal) 0%, #1e40af 55%, var(--color-navy) 100%);
+}
+
+.hero__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 18px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero__ring--one {
+  width: 220px;
+  height: 220px;
+  top: 30px;
+  left: 40px;
+  border-color: rgba(6, 182, 212, 0.55);
+}
+
+.hero__ring--two {
+  width: 220px;
+  height: 220px;
+  top: 30px;
+  left: 190px;
+}
+
+.hero__ring--three {
+  width: 120px;
+  height: 120px;
+  bottom: -30px;
+  right: 30px;
+  border-width: 12px;
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.25fr 1fr;
+    min-height: 236px;
+  }
+
+  .hero__content {
+    padding: var(--space-10) var(--space-8);
+    align-self: center;
+  }
+
+  .hero__art {
+    display: block;
+  }
+}

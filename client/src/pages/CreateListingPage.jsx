@@ -1,9 +1,23 @@
-// Placeholder created in T-101. The real "List an Item" form is built in T-103 from the Figma design.
+import { useNavigate } from 'react-router-dom';
+import ListingForm from '../components/ListingForm.jsx';
+import './CreateListingPage.css';
+
+/** "List an Item" page (T-103, US-01). After publishing, go to Browse where the item appears first. */
 export default function CreateListingPage() {
+  const navigate = useNavigate();
+
   return (
-    <main className="container" style={{ paddingTop: 'var(--space-8)' }}>
-      <h1 style={{ color: 'var(--color-navy)', margin: 0 }}>List an Item</h1>
-      <p>Listing form — coming in T-103.</p>
+    <main className="container page">
+      <div className="create-listing">
+        <header className="create-listing__header">
+          <p className="create-listing__eyebrow">Share • Access • Repeat.</p>
+          <h1>List an item</h1>
+          <p>Earn from things you're not using. All fields are required.</p>
+        </header>
+        <div className="create-listing__card">
+          <ListingForm onPublished={(listing) => navigate('/', { state: { published: listing.item_name } })} />
+        </div>
+      </div>
     </main>
   );
 }

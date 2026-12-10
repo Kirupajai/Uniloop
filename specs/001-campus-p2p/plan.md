@@ -29,9 +29,12 @@ uniloop/
 │   │   ├── assets/                  # UniLoop logo
 │   │   ├── styles/                  # Brand tokens (colours, Inter font)
 │   │   ├── components/              # ListingCard, FilterBar, ListingForm, Header, EmptyState
+│   │   │                            # + Hero, Footer, MobileNav, Icons, AskUniLoop (Sprint 2), each with its own .css
 │   │   ├── pages/                   # BrowsePage, CreateListingPage
 │   │   ├── services/
 │   │   │   └── api.js               # fetch calls to Node.js backend
+│   │   ├── utils/
+│   │   │   └── format.js            # price/date display helpers, categories
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── package.json
@@ -52,9 +55,13 @@ uniloop/
 │   ├── index.js
 │   ├── package.json
 │   └── .env.example
-└── supabase/
-    └── schema.sql                   # Table, constraints, RLS and photo bucket
+├── supabase/
+│   └── schema.sql                   # Table, constraints, RLS and photo bucket
+└── design/
+    └── figma-explore-desktop-and-mobile.webp   # Figma reference (team design)
 ```
+
+**Figma adaptation (T-103 / T-202):** Figma shows the Explore page only. "Sign in", "My requests" and the Requests/Account tabs need login (out of scope), so they became "List an item". The "Spaces / Equipment" chips became the five item categories. The hero photo became a brand-coloured pattern. The List an Item form has no Figma frame, so it reuses the same colours, cards, inputs and buttons.
 
 ## 3. Supabase PostgreSQL Schema (`p2p_listings`)
 

@@ -15,7 +15,7 @@
   - Build `POST /api/p2p-listings` in Node.js/Express with server-side validation for all 6 mandatory fields, `price_inr > 0`, and `available_to > available_from`.
   - *Done when:* Valid requests return 201 and persist to Supabase; missing fields or invalid time frames return 400 with clear error messages.
 
-- [ ] **T-103 | Frontend "List an Item" UI Form** (Owner: Developer 1 | Est: 2.0 days)
+- [x] **T-103 | Frontend "List an Item" UI Form** (Owner: Developer 1 | Est: 2.0 days)
   - Build the React "List an Item" page matching the Figma design with photo upload, category selector, details, price, start/end time frame pickers, contact details, and inline validation alerts.
   - *Done when:* Form renders cleanly on mobile & desktop, submits to `POST /api/p2p-listings`, and displays inline errors on invalid input.
 
@@ -29,7 +29,7 @@
   - Build `GET /api/p2p-listings` returning active listings newest first, with optional filters for `category`, `maxPrice`, and `neededFrom` / `neededTo`.
   - *Done when:* Endpoint returns accurate filtered JSON results and `[]` when no listings match.
 
-- [ ] **T-202 | Frontend P2P Browse & Filter Page** (Owner: Developer 1 | Est: 1.5 days)
+- [x] **T-202 | Frontend P2P Browse & Filter Page** (Owner: Developer 1 | Est: 1.5 days)
   - Build the React Browse page matching the Figma design with responsive item cards (displaying all 6 mandatory fields), category/price/time-frame filter bar, and the empty-state message.
   - *Done when:* Cards render cleanly on mobile & desktop, filters update results live, and the empty-state message appears when zero items match.
 

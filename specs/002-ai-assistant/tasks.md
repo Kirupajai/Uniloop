@@ -12,7 +12,7 @@
   - Gemini service, redaction, length + rate limits, output validation, kill switch, timeout and keyword fallback.
   - *Done when:* All 4 Gherkin scenarios pass via API calls, including `AI_ENABLED=false`.
 
-- [ ] **T-303 | Frontend "Ask UniLoop" Box** (Owner: Developer 1)
+- [x] **T-303 | Frontend "Ask UniLoop" Box** (Owner: Developer 1)
   - Search box on the Browse page; shows results and the AI-chosen filters labelled "AI Suggestion"; shows fallback / off-topic messages.
   - *Done when:* Works on mobile and desktop and matches the Figma style.
 
