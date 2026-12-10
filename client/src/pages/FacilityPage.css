@@ -1,6 +1,8 @@
 .facility__back {
-  display: inline-block;
-  margin-bottom: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: var(--space-2);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-royal);
