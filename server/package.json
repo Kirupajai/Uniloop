@@ -1,0 +1,23 @@
+{
+  "name": "uniloop-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UniLoop REST API (Node.js + Express + Supabase)",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "multer": "^2.5.0"
+  }
+}
